@@ -1,0 +1,65 @@
+name: Build EHKO VST3
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-windows:
+    runs-on: windows-2022
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Find EHKO project and configure
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $candidates = @(Get-ChildItem -LiteralPath $env:GITHUB_WORKSPACE -Recurse -File -Filter CMakeLists.txt | Where-Object {
+            $dir = $_.Directory.FullName
+            (Test-Path (Join-Path $dir 'Source/PluginProcessor.cpp')) -and
+            (Test-Path (Join-Path $dir 'Tests/dsp_tests.cpp')) -and
+            (Test-Path (Join-Path $dir 'Artwork/BabyDoll.ttf')) -and
+            (Test-Path (Join-Path $dir 'Artwork/AmuzeAudioWhite.png')) -and
+            ((Get-Content -LiteralPath $_.FullName -Raw) -match 'project\s*\(\s*EHKO\b')
+          })
+          if ($candidates.Count -eq 0) {
+            throw 'EHKO project not found. Extract the source ZIP and commit CMakeLists.txt, Source, Tests, and Artwork.'
+          }
+          if ($candidates.Count -gt 1) {
+            $candidates | ForEach-Object { Write-Host $_.FullName }
+            throw 'Multiple EHKO source folders found. Keep one project version in this repository.'
+          }
+          $projectRoot = $candidates[0].Directory.FullName
+          Write-Host "EHKO source: $projectRoot"
+          cmake -S "$projectRoot" -B build -G "Visual Studio 17 2022" -A x64 -DBUILD_TESTING=ON
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Build DSP tests
+        run: cmake --build build --config Release --target ehko_dsp_tests --parallel
+
+      - name: Run DSP tests
+        run: ctest --test-dir build -C Release --output-on-failure
+
+      - name: Build EHKO VST3
+        run: cmake --build build --config Release --target EHKO_VST3 --parallel
+
+      - name: Package VST3
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $bundle = "build/EHKO_artefacts/Release/VST3/EHKO.vst3"
+          if (-not (Test-Path $bundle -PathType Container)) {
+            throw 'EHKO.vst3 bundle not found after build.'
+          }
+          Compress-Archive -Path $bundle -DestinationPath EHKO-Windows-x64.zip -Force
+
+      - name: Upload Windows VST3
+        uses: actions/upload-artifact@v4
+        with:
+          name: EHKO-Windows-x64
+          path: EHKO-Windows-x64.zip
+          if-no-files-found: error
