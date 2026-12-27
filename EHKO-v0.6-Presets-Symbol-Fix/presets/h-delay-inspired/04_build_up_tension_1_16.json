@@ -1,0 +1,45 @@
+{
+  "id": "04_build_up_tension_1_16",
+  "name": "Build-Up Tension 1/16",
+  "category": "edm",
+  "tags": [
+    "build-up",
+    "feedback",
+    "filter-sweep",
+    "sixteenth"
+  ],
+  "sync_mode": "host",
+  "time_division": "1/16",
+  "delay_ms": 125.0,
+  "feedback_pct": 78.0,
+  "feedback_limiter": {
+    "enabled": true,
+    "drive_db": 1.0,
+    "ceiling_db": -2.0
+  },
+  "filters": {
+    "hp_hz": 220.0,
+    "lp_hz": 5200.0,
+    "linked": true
+  },
+  "character": {
+    "analog_mode": 2,
+    "lofi": false,
+    "lofi_sample_rate_hz": null
+  },
+  "modulation": {
+    "enabled": true,
+    "rate_hz": 1.1,
+    "depth_pct": 22.0
+  },
+  "stereo": {
+    "ping_pong": true,
+    "dual_offset_ms": null,
+    "phase_reverse_l": false,
+    "phase_reverse_r": false
+  },
+  "mix": {
+    "insert_pct": 25.0,
+    "send_pct": 100.0
+  }
+}

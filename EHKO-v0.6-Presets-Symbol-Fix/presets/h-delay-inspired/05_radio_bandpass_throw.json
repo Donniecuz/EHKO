@@ -1,0 +1,45 @@
+{
+  "id": "05_radio_bandpass_throw",
+  "name": "Radio Bandpass Throw",
+  "category": "pop-vocals",
+  "tags": [
+    "bandpass",
+    "ping-pong",
+    "throw",
+    "vocal"
+  ],
+  "sync_mode": "host",
+  "time_division": "1/4",
+  "delay_ms": 500.0,
+  "feedback_pct": 21.0,
+  "feedback_limiter": {
+    "enabled": true,
+    "drive_db": 0.0,
+    "ceiling_db": -1.0
+  },
+  "filters": {
+    "hp_hz": 600.0,
+    "lp_hz": 1400.0,
+    "linked": true
+  },
+  "character": {
+    "analog_mode": 2,
+    "lofi": false,
+    "lofi_sample_rate_hz": null
+  },
+  "modulation": {
+    "enabled": false,
+    "rate_hz": 0.35,
+    "depth_pct": 0.0
+  },
+  "stereo": {
+    "ping_pong": true,
+    "dual_offset_ms": null,
+    "phase_reverse_l": false,
+    "phase_reverse_r": false
+  },
+  "mix": {
+    "insert_pct": 21.0,
+    "send_pct": 100.0
+  }
+}

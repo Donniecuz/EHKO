@@ -1,0 +1,45 @@
+{
+  "id": "11_jet_flanger_comb",
+  "name": "Jet Flanger / Comb",
+  "category": "sfx",
+  "tags": [
+    "comb",
+    "flanger",
+    "modulation",
+    "phase"
+  ],
+  "sync_mode": "ms",
+  "time_division": null,
+  "delay_ms": 4.5,
+  "feedback_pct": 67.0,
+  "feedback_limiter": {
+    "enabled": true,
+    "drive_db": 1.0,
+    "ceiling_db": -2.0
+  },
+  "filters": {
+    "hp_hz": 60.0,
+    "lp_hz": 11000.0,
+    "linked": false
+  },
+  "character": {
+    "analog_mode": 1,
+    "lofi": false,
+    "lofi_sample_rate_hz": null
+  },
+  "modulation": {
+    "enabled": true,
+    "rate_hz": 0.28,
+    "depth_pct": 46.0
+  },
+  "stereo": {
+    "ping_pong": false,
+    "dual_offset_ms": null,
+    "phase_reverse_l": false,
+    "phase_reverse_r": true
+  },
+  "mix": {
+    "insert_pct": 48.0,
+    "send_pct": 100.0
+  }
+}

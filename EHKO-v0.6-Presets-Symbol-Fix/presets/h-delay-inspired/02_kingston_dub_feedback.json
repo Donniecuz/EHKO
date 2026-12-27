@@ -1,0 +1,45 @@
+{
+  "id": "02_kingston_dub_feedback",
+  "name": "Kingston Dub Feedback",
+  "category": "reggae-dub",
+  "tags": [
+    "bandpass",
+    "dub",
+    "feedback",
+    "self-oscillation"
+  ],
+  "sync_mode": "host",
+  "time_division": "1/8D",
+  "delay_ms": 375.0,
+  "feedback_pct": 115.0,
+  "feedback_limiter": {
+    "enabled": true,
+    "drive_db": 3.0,
+    "ceiling_db": -3.0
+  },
+  "filters": {
+    "hp_hz": 250.0,
+    "lp_hz": 3600.0,
+    "linked": true
+  },
+  "character": {
+    "analog_mode": 4,
+    "lofi": false,
+    "lofi_sample_rate_hz": null
+  },
+  "modulation": {
+    "enabled": true,
+    "rate_hz": 0.22,
+    "depth_pct": 18.0
+  },
+  "stereo": {
+    "ping_pong": false,
+    "dual_offset_ms": null,
+    "phase_reverse_l": false,
+    "phase_reverse_r": false
+  },
+  "mix": {
+    "insert_pct": 24.0,
+    "send_pct": 100.0
+  }
+}

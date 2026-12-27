@@ -1,0 +1,150 @@
+{
+  "schema_version": "1.0.0",
+  "schema": "schema.json",
+  "presets": [
+    {
+      "id": "01_king_tubby_space_echo",
+      "name": "King Tubby Space Echo",
+      "category": "reggae-dub",
+      "file": "01_king_tubby_space_echo.json",
+      "tags": [
+        "bandpass",
+        "dub",
+        "space",
+        "tape"
+      ]
+    },
+    {
+      "id": "02_kingston_dub_feedback",
+      "name": "Kingston Dub Feedback",
+      "category": "reggae-dub",
+      "file": "02_kingston_dub_feedback.json",
+      "tags": [
+        "bandpass",
+        "dub",
+        "feedback",
+        "self-oscillation"
+      ]
+    },
+    {
+      "id": "03_festival_wide_1_8d",
+      "name": "Festival Wide 1/8D",
+      "category": "edm",
+      "file": "03_festival_wide_1_8d.json",
+      "tags": [
+        "dotted",
+        "ping-pong",
+        "tempo-sync",
+        "wide"
+      ]
+    },
+    {
+      "id": "04_build_up_tension_1_16",
+      "name": "Build-Up Tension 1/16",
+      "category": "edm",
+      "file": "04_build_up_tension_1_16.json",
+      "tags": [
+        "build-up",
+        "feedback",
+        "filter-sweep",
+        "sixteenth"
+      ]
+    },
+    {
+      "id": "05_radio_bandpass_throw",
+      "name": "Radio Bandpass Throw",
+      "category": "pop-vocals",
+      "file": "05_radio_bandpass_throw.json",
+      "tags": [
+        "bandpass",
+        "ping-pong",
+        "throw",
+        "vocal"
+      ]
+    },
+    {
+      "id": "06_silky_stereo_air",
+      "name": "Silky Stereo Air",
+      "category": "pop-vocals",
+      "file": "06_silky_stereo_air.json",
+      "tags": [
+        "air",
+        "chorus",
+        "vocal",
+        "wide"
+      ]
+    },
+    {
+      "id": "07_vintage_tape_slap",
+      "name": "Vintage Tape Slap",
+      "category": "slapback",
+      "file": "07_vintage_tape_slap.json",
+      "tags": [
+        "slapback",
+        "tape",
+        "vocal",
+        "warm"
+      ]
+    },
+    {
+      "id": "08_tight_haas_widener",
+      "name": "Tight Haas Widener",
+      "category": "slapback",
+      "file": "08_tight_haas_widener.json",
+      "tags": [
+        "double",
+        "haas",
+        "short",
+        "wide"
+      ]
+    },
+    {
+      "id": "09_ad_lib_bounce_1_8t",
+      "name": "Ad-Lib Bounce 1/8T",
+      "category": "rap",
+      "file": "09_ad_lib_bounce_1_8t.json",
+      "tags": [
+        "ad-lib",
+        "ping-pong",
+        "triplet",
+        "vocal"
+      ]
+    },
+    {
+      "id": "10_dark_sub_vocal_tail",
+      "name": "Dark Sub-Vocal Tail",
+      "category": "rap",
+      "file": "10_dark_sub_vocal_tail.json",
+      "tags": [
+        "dark",
+        "lofi",
+        "tail",
+        "vocal"
+      ]
+    },
+    {
+      "id": "11_jet_flanger_comb",
+      "name": "Jet Flanger / Comb",
+      "category": "sfx",
+      "file": "11_jet_flanger_comb.json",
+      "tags": [
+        "comb",
+        "flanger",
+        "modulation",
+        "phase"
+      ]
+    },
+    {
+      "id": "12_broken_tape_wobble",
+      "name": "Broken Tape Wobble",
+      "category": "sfx",
+      "file": "12_broken_tape_wobble.json",
+      "tags": [
+        "lofi",
+        "saturation",
+        "tape",
+        "wobble"
+      ]
+    }
+  ]
+}

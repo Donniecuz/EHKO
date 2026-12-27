@@ -1,0 +1,367 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "EHKO Delay Preset",
+  "description": "Original Amuze Audio delay recipes. Host-mode delay_ms is the nominal 120 BPM fallback; dual offsets are signed milliseconds relative to the base time.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "name",
+    "category",
+    "tags",
+    "sync_mode",
+    "time_division",
+    "delay_ms",
+    "feedback_pct",
+    "feedback_limiter",
+    "filters",
+    "character",
+    "modulation",
+    "stereo",
+    "mix"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^(0[1-9]|1[0-2])_[a-z0-9]+(?:_[a-z0-9]+)*$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64
+    },
+    "category": {
+      "enum": [
+        "reggae-dub",
+        "edm",
+        "pop-vocals",
+        "slapback",
+        "rap",
+        "sfx"
+      ]
+    },
+    "tags": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 8,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+      }
+    },
+    "sync_mode": {
+      "enum": [
+        "host",
+        "ms"
+      ]
+    },
+    "time_division": {
+      "enum": [
+        null,
+        "1/16",
+        "1/8",
+        "1/8T",
+        "1/8D",
+        "1/4"
+      ]
+    },
+    "delay_ms": {
+      "type": "number",
+      "minimum": 1.0,
+      "maximum": 3500.0
+    },
+    "feedback_pct": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 130.0
+    },
+    "feedback_limiter": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "enabled",
+        "drive_db",
+        "ceiling_db"
+      ],
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        },
+        "drive_db": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 18.0
+        },
+        "ceiling_db": {
+          "type": "number",
+          "minimum": -18.0,
+          "maximum": 0.0
+        }
+      }
+    },
+    "filters": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "hp_hz",
+        "lp_hz",
+        "linked"
+      ],
+      "properties": {
+        "hp_hz": {
+          "type": "number",
+          "minimum": 20.0,
+          "maximum": 20000.0
+        },
+        "lp_hz": {
+          "type": "number",
+          "minimum": 20.0,
+          "maximum": 20000.0
+        },
+        "linked": {
+          "type": "boolean"
+        }
+      }
+    },
+    "character": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "analog_mode",
+        "lofi",
+        "lofi_sample_rate_hz"
+      ],
+      "properties": {
+        "analog_mode": {
+          "type": "integer",
+          "enum": [
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        "lofi": {
+          "type": "boolean"
+        },
+        "lofi_sample_rate_hz": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 1000.0,
+              "maximum": 48000.0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "modulation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "enabled",
+        "rate_hz",
+        "depth_pct"
+      ],
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        },
+        "rate_hz": {
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 6000.0
+        },
+        "depth_pct": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 100.0
+        }
+      }
+    },
+    "stereo": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "ping_pong",
+        "dual_offset_ms",
+        "phase_reverse_l",
+        "phase_reverse_r"
+      ],
+      "properties": {
+        "ping_pong": {
+          "type": "boolean"
+        },
+        "dual_offset_ms": {
+          "anyOf": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "l",
+                "r"
+              ],
+              "properties": {
+                "l": {
+                  "type": "number",
+                  "minimum": -100.0,
+                  "maximum": 100.0
+                },
+                "r": {
+                  "type": "number",
+                  "minimum": -100.0,
+                  "maximum": 100.0
+                }
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "phase_reverse_l": {
+          "type": "boolean"
+        },
+        "phase_reverse_r": {
+          "type": "boolean"
+        }
+      }
+    },
+    "mix": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "insert_pct",
+        "send_pct"
+      ],
+      "properties": {
+        "insert_pct": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 100.0
+        },
+        "send_pct": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 100.0
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "sync_mode": {
+            "const": "host"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "time_division": {
+            "enum": [
+              "1/16",
+              "1/8",
+              "1/8T",
+              "1/8D",
+              "1/4"
+            ]
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "time_division": {
+            "type": "null"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "feedback_pct": {
+            "exclusiveMinimum": 100
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "feedback_limiter": {
+            "properties": {
+              "enabled": {
+                "const": true
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "character": {
+            "properties": {
+              "lofi": {
+                "const": true
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "character": {
+            "properties": {
+              "lofi_sample_rate_hz": {
+                "type": "number",
+                "minimum": 1000.0,
+                "maximum": 48000.0
+              }
+            }
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "character": {
+            "properties": {
+              "lofi_sample_rate_hz": {
+                "type": "null"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "modulation": {
+            "properties": {
+              "enabled": {
+                "const": false
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "modulation": {
+            "properties": {
+              "depth_pct": {
+                "const": 0
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

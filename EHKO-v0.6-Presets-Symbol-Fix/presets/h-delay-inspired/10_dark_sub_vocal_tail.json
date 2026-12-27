@@ -1,0 +1,45 @@
+{
+  "id": "10_dark_sub_vocal_tail",
+  "name": "Dark Sub-Vocal Tail",
+  "category": "rap",
+  "tags": [
+    "dark",
+    "lofi",
+    "tail",
+    "vocal"
+  ],
+  "sync_mode": "ms",
+  "time_division": null,
+  "delay_ms": 230.0,
+  "feedback_pct": 51.0,
+  "feedback_limiter": {
+    "enabled": true,
+    "drive_db": 1.0,
+    "ceiling_db": -2.0
+  },
+  "filters": {
+    "hp_hz": 20.0,
+    "lp_hz": 750.0,
+    "linked": false
+  },
+  "character": {
+    "analog_mode": 3,
+    "lofi": true,
+    "lofi_sample_rate_hz": 12000.0
+  },
+  "modulation": {
+    "enabled": true,
+    "rate_hz": 8.5,
+    "depth_pct": 8.0
+  },
+  "stereo": {
+    "ping_pong": true,
+    "dual_offset_ms": null,
+    "phase_reverse_l": false,
+    "phase_reverse_r": false
+  },
+  "mix": {
+    "insert_pct": 23.0,
+    "send_pct": 100.0
+  }
+}

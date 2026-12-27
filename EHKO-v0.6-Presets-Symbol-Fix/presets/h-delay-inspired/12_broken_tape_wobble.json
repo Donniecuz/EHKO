@@ -1,0 +1,48 @@
+{
+  "id": "12_broken_tape_wobble",
+  "name": "Broken Tape Wobble",
+  "category": "sfx",
+  "tags": [
+    "lofi",
+    "saturation",
+    "tape",
+    "wobble"
+  ],
+  "sync_mode": "ms",
+  "time_division": null,
+  "delay_ms": 265.0,
+  "feedback_pct": 46.0,
+  "feedback_limiter": {
+    "enabled": true,
+    "drive_db": 2.0,
+    "ceiling_db": -2.0
+  },
+  "filters": {
+    "hp_hz": 180.0,
+    "lp_hz": 3600.0,
+    "linked": false
+  },
+  "character": {
+    "analog_mode": 4,
+    "lofi": true,
+    "lofi_sample_rate_hz": 12000.0
+  },
+  "modulation": {
+    "enabled": true,
+    "rate_hz": 4.5,
+    "depth_pct": 40.0
+  },
+  "stereo": {
+    "ping_pong": false,
+    "dual_offset_ms": {
+      "l": -3.0,
+      "r": 3.0
+    },
+    "phase_reverse_l": false,
+    "phase_reverse_r": false
+  },
+  "mix": {
+    "insert_pct": 40.0,
+    "send_pct": 100.0
+  }
+}

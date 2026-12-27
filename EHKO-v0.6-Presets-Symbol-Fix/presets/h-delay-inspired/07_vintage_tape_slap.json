@@ -1,0 +1,45 @@
+{
+  "id": "07_vintage_tape_slap",
+  "name": "Vintage Tape Slap",
+  "category": "slapback",
+  "tags": [
+    "slapback",
+    "tape",
+    "vocal",
+    "warm"
+  ],
+  "sync_mode": "ms",
+  "time_division": null,
+  "delay_ms": 108.0,
+  "feedback_pct": 13.0,
+  "feedback_limiter": {
+    "enabled": true,
+    "drive_db": 1.0,
+    "ceiling_db": -1.0
+  },
+  "filters": {
+    "hp_hz": 220.0,
+    "lp_hz": 3400.0,
+    "linked": false
+  },
+  "character": {
+    "analog_mode": 2,
+    "lofi": false,
+    "lofi_sample_rate_hz": null
+  },
+  "modulation": {
+    "enabled": true,
+    "rate_hz": 0.28,
+    "depth_pct": 6.0
+  },
+  "stereo": {
+    "ping_pong": false,
+    "dual_offset_ms": null,
+    "phase_reverse_l": false,
+    "phase_reverse_r": false
+  },
+  "mix": {
+    "insert_pct": 24.0,
+    "send_pct": 100.0
+  }
+}

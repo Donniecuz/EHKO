@@ -1,0 +1,48 @@
+{
+  "id": "06_silky_stereo_air",
+  "name": "Silky Stereo Air",
+  "category": "pop-vocals",
+  "tags": [
+    "air",
+    "chorus",
+    "vocal",
+    "wide"
+  ],
+  "sync_mode": "ms",
+  "time_division": null,
+  "delay_ms": 22.0,
+  "feedback_pct": 12.0,
+  "feedback_limiter": {
+    "enabled": true,
+    "drive_db": 0.0,
+    "ceiling_db": -1.0
+  },
+  "filters": {
+    "hp_hz": 150.0,
+    "lp_hz": 9500.0,
+    "linked": false
+  },
+  "character": {
+    "analog_mode": 1,
+    "lofi": false,
+    "lofi_sample_rate_hz": null
+  },
+  "modulation": {
+    "enabled": true,
+    "rate_hz": 0.85,
+    "depth_pct": 28.0
+  },
+  "stereo": {
+    "ping_pong": false,
+    "dual_offset_ms": {
+      "l": -2.5,
+      "r": 2.5
+    },
+    "phase_reverse_l": false,
+    "phase_reverse_r": false
+  },
+  "mix": {
+    "insert_pct": 24.0,
+    "send_pct": 100.0
+  }
+}
